@@ -1,0 +1,19 @@
+# 师材 · 运行依赖（Python 3.10+，推荐 3.12）
+# 已在本机 Python 3.12.14 / Windows 11 上验证。
+streamlit==1.69.0
+pandas==3.1.2
+numpy==2.5.5
+PyMuPDF==2.3
+openpyxl==3.1.5
+python-docx==1.2.0
+Pillow==13.0.0
+PyYAML==6.0.5
+APScheduler==3.11.4
+watchdog==7.1.1
+fastapi==0.168.4
+uvicorn==0.58.0
+httpx==0.29.0
+python-multipart==0.0.37
+rapidocr-onnxruntime==1.4.4
+cryptography==51.0.1
+python-dateutil==4.0.0

@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+*.iml
+_scratch/
+_smoke/
+data/
+logs/
+*.log
+.DS_Store
+
+# Local credentials and real personnel files: never publish these.
+.env
+config/secrets.yaml
+demo/config/secrets.yaml
+.streamlit/secrets.toml
+/*.pdf

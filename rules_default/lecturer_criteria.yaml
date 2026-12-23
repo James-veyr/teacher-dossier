@@ -1,0 +1,251 @@
+# ============================================================================
+# 师材 · 职称评审条件规则（示例模板）
+# ----------------------------------------------------------------------------
+# 【重要】本文件是功能演示用的示例模板，不是官方政策！
+# 文中的年限、篇数、学时、项目数与荣誉要求均为演示参数，不代表任何学校、
+# 地区或主管部门的真实评审条件，不得作为真实申报依据。
+# 正式申报时，请以学校当年正式发布的职称评审文件为准，复制本文件后按实际
+# 条件修改；也可以在系统的「规则与体检」页保存为自己的规则。
+# 字段含义、可用规则类型、filters / scope 写法见同目录 RULES_SCHEMA.md。
+# ============================================================================
+schema_version: 1
+id: lecturer_criteria
+name: 讲师评审条件（示例模板）
+version: "1.0"
+updated_at: "2026-12-22"
+target_title: 讲师
+current_title: 助教
+is_example: true
+description: 用于演示“达标差距体检”的讲师申报示例规则，覆盖任现职年限、继续教育学时、论文、项目、班主任年限、双师证书、年度考核与教学工作等常见条件。
+disclaimer: |
+  【示例模板 · 非官方政策】本规则仅供演示“师材”规则引擎与达标体检功能，不是任何学校、地区或主管部门发布的正式职称评审条件，不得作为真实申报依据。
+  文件中的年限、篇数、学时、项目、荣誉等数值均为演示参数，不代表真实政策。正式申报请以学校当年正式发布的职称评审文件为准，并据此替换本规则。
+source_note: 由项目组编写的功能演示模板整理，仅用于演示；未引用任何真实学校政策文件。
+
+# 规则级默认统计范围：任现职以来（以画像中的“现职称聘任日期”为起点）至统计截止日。
+# 单条条件如需不同范围，可在该条件里写 scope 覆盖（如 since: all 或 since: "2024-01-01"）。
+scope:
+  since: appointment
+  until: as_of
+
+groups:
+  - id: basic
+    title: 基本资历与继续教育
+  - id: teaching
+    title: 教学工作
+  - id: research
+    title: 教科研业绩
+  - id: students
+    title: 学生工作与年度考核
+  - id: reference
+    title: 参考条件（非硬性）
+
+criteria:
+  # ---------------------------- 基本资历 ----------------------------
+  - id: tenure_years
+    title: 任现职年限
+    type: tenure
+    target: 2
+    unit: 年
+    severity: hard
+    group: basic
+    description: 任现职以来满 2 年（示例）。按画像中的现职称聘任日期计算至统计截止日。
+
+  - id: continuing_education_hours
+    title: 继续教育学时
+    type: sum
+    target: 90
+    unit: 学时
+    severity: hard
+    group: basic
+    description: 任现职以来继续教育累计不少于 90 学时（示例）。按 02_继续教育与培训 类材料记录的学时数汇总。
+    filters:
+      categories: ["02"]
+    value_fields: ["score_or_amount", "fields.hours"]
+
+  - id: dual_teacher_certificate
+    title: 双师型教师证书
+    type: count
+    target: 1
+    unit: 项
+    severity: hard
+    group: basic
+    description: 取得双师型教师证书（或同等企业实践资质证明）不少于 1 项（示例）。
+    filters:
+      categories: ["01"]
+      any_of:
+        - field_contains:
+            fields.certificate_name: ["双师"]
+        - field_contains:
+            fields.level: ["双师"]
+        - field_contains:
+            fields.major_or_degree: ["双师"]
+        - title_any: ["双师"]
+
+  # ---------------------------- 教学工作 ----------------------------
+  - id: teaching_hours
+    title: 教学工作量
+    type: sum
+    target: 240
+    unit: 课时
+    severity: hard
+    group: teaching
+    description: 任现职以来累计教学工作量不少于 240 课时（示例）。按 03_教学工作与课时 类材料记录的课时数汇总。
+    filters:
+      categories: ["03"]
+    value_fields: ["score_or_amount", "fields.total_hours"]
+
+  - id: teaching_quality_years
+    title: 教学业绩考核
+    type: distinct_years
+    target: 1
+    unit: 个年度
+    severity: hard
+    group: teaching
+    description: 教学业绩考核达到良好及以上等次的年度不少于 1 个（示例）。
+    filters:
+      categories: ["03"]
+      field_equals:
+        fields.performance_level: ["优秀", "良好"]
+    year_fields: ["fields.academic_year", "effective_date", "start_date"]
+    year_pick: first
+
+  # ---------------------------- 教科研业绩 ----------------------------
+  - id: teaching_reform_projects
+    title: 教改与课程建设项目
+    type: count
+    target: 1
+    unit: 项
+    severity: hard
+    group: research
+    description: 任现职以来主持或参与教改、课程建设、教学团队等建设项目不少于 1 项（示例）。同一项目组的多份材料只计 1 项。
+    dedupe_by: project_group
+    filters:
+      categories: ["04"]
+
+  - id: papers
+    title: 第一作者论文
+    type: count
+    target: 1
+    unit: 篇
+    severity: hard
+    group: research
+    description: 任现职以来以第一作者（含独著、通讯作者）发表论文不少于 1 篇（示例）。教材、专著等不计入论文篇数。
+    dedupe_by: project_group
+    filters:
+      categories: ["06"]
+      title_none: ["教材", "专著", "著作", "编著", "译著"]
+      any_of:
+        - field_contains:
+            fields.author_rank: ["第一作者", "独著", "通讯作者"]
+        - field_matches:
+            fields.author_order: ["^\\s*1\\s*(/\\s*\\d+\\s*)?$"]
+
+  - id: research_projects
+    title: 主持科研项目
+    type: count
+    target: 1
+    unit: 项
+    severity: hard
+    group: research
+    description: 任现职以来主持纵向或横向科研项目不少于 1 项（示例）。同一项目组的多份材料只计 1 项。
+    dedupe_by: project_group
+    filters:
+      categories: ["05"]
+      any_of:
+        - field_contains:
+            fields.role: ["主持"]
+        - field_contains:
+            fields.role: ["负责人"]
+        - field_contains:
+            fields.role: ["项目负责人"]
+
+  # ---------------------------- 学生工作与年度考核 ----------------------------
+  - id: class_teacher_years
+    title: 班主任工作年限
+    type: duration
+    target: 1
+    unit: 年
+    severity: hard
+    group: students
+    description: 任现职以来担任班主任累计满 1 年（示例）。按 10_学生工作与思政 类材料的聘期起止日期合并计算，重叠聘期不重复累计。
+    merge_overlaps: true
+    filters:
+      categories: ["10"]
+      any_of:
+        - field_contains:
+            fields.position: ["班主任"]
+        - title_any: ["班主任"]
+
+  - id: annual_assessment_years
+    title: 年度考核合格年度数
+    type: distinct_years
+    target: 2
+    unit: 个年度
+    severity: hard
+    group: students
+    description: 任现职以来年度考核为合格及以上等次的年度不少于 2 个（示例）。请确保历年年度考核表已归档并填写考核年度与等次。
+    filters:
+      categories: ["12"]
+      field_equals:
+        fields.assessment_level: ["优秀", "合格", "良好", "称职"]
+    year_fields: ["fields.assessment_year", "effective_date", "start_date"]
+    year_pick: first
+
+  - id: annual_assessment_no_fail
+    title: 年度考核无不合格记录
+    type: count
+    target: 0
+    unit: 次
+    severity: hard
+    group: students
+    description: 已归档年度考核材料中不得出现“不合格”等次记录（示例）。该项为“零违规”检查，未匹配到负面记录即为通过。
+    filters:
+      categories: ["12"]
+      field_contains:
+        fields.assessment_level: ["不合格"]
+
+  # ---------------------------- 参考条件（非硬性） ----------------------------
+  - id: core_journal_papers
+    title: 核心期刊论文
+    type: count
+    target: 1
+    unit: 篇
+    severity: soft
+    group: reference
+    description: 任现职以来以第一作者（含独著、通讯作者）发表核心期刊或 SCI/SSCI/EI/CSSCI/CSCD 收录论文不少于 1 篇（示例，参考条件）。
+    dedupe_by: project_group
+    filters:
+      categories: ["06"]
+      title_none: ["教材", "专著", "著作", "编著", "译著"]
+      field_contains:
+        fields.level: ["核心", "CSSCI", "CSCD", "SCI", "SSCI", "EI"]
+      any_of:
+        - field_contains:
+            fields.author_rank: ["第一作者", "独著", "通讯作者"]
+        - field_matches:
+            fields.author_order: ["^\\s*1\\s*(/\\s*\\d+\\s*)?$"]
+
+  - id: honors
+    title: 个人获奖与荣誉
+    type: count
+    target: 1
+    unit: 项
+    severity: soft
+    group: reference
+    description: 任现职以来获得校级及以上个人奖励或荣誉不少于 1 项（示例，参考条件）。
+    dedupe_by: project_group
+    filters:
+      categories: ["08"]
+
+  - id: student_competition_awards
+    title: 指导学生竞赛获奖
+    type: count
+    target: 1
+    unit: 项
+    severity: soft
+    group: reference
+    description: 任现职以来指导学生参加技能大赛、学科竞赛或创新创业比赛获校级及以上奖励不少于 1 项（示例，参考条件）。
+    dedupe_by: project_group
+    filters:
+      categories: ["09"]

@@ -1,0 +1,178 @@
+[
+  {
+    "file": "01_dashboard.png",
+    "checks": [
+      "已归档材料",
+      "22",
+      "2026 年度可申报",
+      "待人工复核",
+      "十二类底库",
+      "最近入档",
+      "继续整理"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "02_intake.png",
+    "checks": [
+      "上传材料",
+      "开始识别并进入复核台",
+      "选择或拖入材料"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "03_review.png",
+    "checks": [
+      "AI 只提建议，最后一步由您确认",
+      "指导学生技能大赛获奖证书",
+      "人工核对与修订"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "04_annual.png",
+    "checks": [
+      "年度业绩",
+      "可申报成果",
+      "10",
+      "年度已封存",
+      "选择纳入本次申报包的成果"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "05_title.png",
+    "checks": [
+      "职称评聘",
+      "当前为示例规则 / 非官方政策",
+      "硬性条件已达标",
+      "硬性条件 11/11 已全部达标 · 可申报",
+      "参考条件（可选加分）"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "05b_title_23_matrix.png",
+    "checks": [
+      "23 项评聘表对照",
+      "依据《专业技术职务评聘表》23 项栏目"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "06_library.png",
+    "checks": [
+      "材料底库",
+      "共 22 份材料",
+      "材料详情"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "07_funnel.png",
+    "checks": [
+      "历史盘漏斗",
+      "原盘只读 · 只复制不移动 · 白名单外不访问",
+      "三层漏斗与安全边界",
+      "扫描设置",
+      "最近一次扫描",
+      "已完成"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "08_inbox.png",
+    "checks": [
+      "收件箱与微信",
+      "本地收件箱",
+      "收件箱目录与监听状态",
+      "监听进程",
+      "运行中"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "08b_inbox_wecom.png",
+    "checks": [
+      "企业微信自动回调",
+      "企业微信配置",
+      "四步接入企业微信"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "09_settings.png",
+    "checks": [
+      "画像与规则",
+      "目标申报人画像",
+      "完整度 5/5"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "09b_settings_rules.png",
+    "checks": [
+      "评审规则",
+      "示例模板 / 非官方政策",
+      "规则类型与字段约定",
+      "规则 YAML 内容"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "09c_settings_storage.png",
+    "checks": [
+      "存储与备份",
+      "材料库根目录",
+      "百度网盘"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "10_system.png",
+    "checks": [
+      "AI 增强与系统运行状态",
+      "AI 增强配置",
+      "当前生效状态（已保存）"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "10b_system_diagnostics.png",
+    "checks": [
+      "系统诊断",
+      "本地库",
+      "调度器",
+      "收件箱监听"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  {
+    "file": "13_mobile_home.png",
+    "checks": [
+      "把多年的材料，",
+      "已归档材料",
+      "待人工复核"
+    ],
+    "missing": [],
+    "leaks": [],
+    "expand_button": 1,
+    "mobile_overflow": false
+  }
+]

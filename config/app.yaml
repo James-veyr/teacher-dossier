@@ -1,0 +1,5 @@
+# 师材本地配置。
+# 修改 library_root 后重启应用即可切换材料库；也可用环境变量 MATERIAL_HUB_HOME 临时覆盖。
+# 服务凭据（API Key / 企业微信 Token 等）单独保存在同目录的 secrets.yaml，不会写入材料库，也不会被网盘同步。
+app_name: 师材 · 高校教师材料智能管理系统
+library_root: 'D:\个人业绩与职称材料库'
