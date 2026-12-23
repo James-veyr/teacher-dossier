@@ -17,3 +17,10 @@ config/secrets.yaml
 demo/config/secrets.yaml
 .streamlit/secrets.toml
 /*.pdf
+
+# Video production workspace (local build & capture output).
+node_modules/
+video/remotion/out/
+video/capture/demo/
+video/capture/rec/
+video/audio/
